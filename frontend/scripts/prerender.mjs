@@ -24,7 +24,7 @@ try {
     {
       route: '/',
       file: path.join(distDir, 'index.html'),
-      title: 'India GST HSN & SAC Code Lookup API — Free, Keyless Developer REST API',
+      title: 'India GST HSN & SAC API — Free Keyless REST API',
       description: 'Free, keyless search across 16,825 HSN goods records and 568 SAC service records in a community-maintained classification dataset. Tax rates are not supplied.'
     },
     {
@@ -53,10 +53,14 @@ try {
     }
   ];
 
+  const guideSeo = {
+    'sac-vs-hsn-codes-invoicing-pipeline': 'SAC vs HSN Code Lookup Routing — India GST API'
+  };
+
   const guidePages = GUIDES.map((g) => ({
     route: `/guides/${g.id}`,
     file: path.join(distDir, 'guides', g.id, 'index.html'),
-    title: `${g.title} — India GST API`,
+    title: guideSeo[g.id] || `${g.title} — India GST API`,
     description: g.summary
   }));
 
@@ -68,9 +72,13 @@ try {
     const html = template
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
       .replace(/<title>[^<]*<\/title>/, `<title>${escapeXml(page.title)}</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeXml(page.description)}" />`)
+      .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeXml(page.description)}" />`)
       .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${escapeXml(canonical)}" />`)
-      .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeXml(canonical)}" />`);
+      .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeXml(canonical)}" />`)
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeXml(page.title)}" />`)
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeXml(page.description)}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeXml(page.title)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeXml(page.description)}" />`);
 
     await fs.mkdir(path.dirname(page.file), { recursive: true });
     await fs.writeFile(page.file, html);
