@@ -17,7 +17,7 @@ export default function StatusPage() {
           System Health & Discovery
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-          Live service diagnostics and CORS verification.
+          Live service diagnostics and CORS verification. Last updated: 01 Dec 2026.
         </p>
       </div>
 

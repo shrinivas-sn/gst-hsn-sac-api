@@ -93,3 +93,9 @@ Error responses return standard JSON envelopes with machine-readable codes:
 - Refresh: the `upstream-check` workflow runs every Monday, compares the pinned commit with the newest upstream commit touching `data/`, and opens an `upstream-drift` issue when they differ. Data is then refreshed by hand and re-verified; nothing is overwritten automatically. Run `node backend/scripts/check-snapshot.js --upstream` to check locally (exit 0 in sync, 2 drift, 1 error).
 - No effective-date history is published, so a missing code is not proof of an invalid classification. Recheck primary sources for compliance work.
 - Run `npm --prefix backend install` and `npm --prefix backend test`, then `npm --prefix backend start` for a local server on port 3000. Run `npm --prefix frontend install` and `npm --prefix frontend run dev` for the portal.
+
+## Licence
+
+- **Code:** Licensed under the [MIT License](LICENSE).
+- **Dataset:** Gazetted statutory notifications, public domain under Indian Copyright Act 1957 s.52(1)(q) (parsed from [QuantumByteStudios/gst-hsn-sac-codes](https://github.com/QuantumByteStudios/gst-hsn-sac-codes); CBIC HSN/SAC classification). Keep source attribution with downstream use.
+

@@ -71,6 +71,14 @@ export default function DocsPage() {
           c901c1b (6 Jun 2026). File checksums are recorded and tested, and a weekly workflow checks upstream for a newer
           data commit and opens an issue when one exists. Data is refreshed by hand after review.
         </p>
+        <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+          Machine-readable specs:{' '}
+          <a href="/openapi.json" className="mono">openapi.json</a>
+          {' · '}
+          <a href="/llms.txt" className="mono">llms.txt</a>
+          {' · '}
+          <a href="/llms-full.txt" className="mono">llms-full.txt</a>
+        </p>
       </div>
     </div>
   );

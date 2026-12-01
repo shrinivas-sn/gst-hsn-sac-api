@@ -78,7 +78,7 @@ export default function GuidesPage() {
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
               <span className="badge">{selectedGuide.category}</span>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>• {selectedGuide.readTime}</span>
-              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>• Published {selectedGuide.date}</span>
+              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>• Published {selectedGuide.date} · Last updated: 01 Dec 2026</span>
             </div>
 
             <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 12, color: 'var(--text-main)' }}>
