@@ -1,0 +1,12 @@
+{
+  "summary": "Why the GST HSN/SAC Classification API exists: searchable HSN goods and SAC service codes as free JSON, who built it, and how to report issues.",
+  "problem": "Invoicing, e-invoicing and inventory software needs the right HSN code for goods and SAC code for services. The codes come from CBIC notifications, and developers usually end up copying them into spreadsheets or paying for a lookup service.",
+  "whyBuilt": "I built this API to give exact code lookup, text search and chapter browsing over the HSN/SAC classification with one keyless request. It deliberately returns no GST rates, because the rates in the source data could not be relied on.",
+  "audiences": [
+    "Developers of invoicing, billing and ERP software",
+    "Builders of accounting and tax tools",
+    "Students learning India's GST classification"
+  ],
+  "howMade": "The data is derived from the community-maintained QuantumByteStudios HSN/SAC dataset, which is parsed from CBIC notifications, and is pinned to a fixed upstream commit so results do not change silently.",
+  "updated": "2026-12-02"
+}

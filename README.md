@@ -99,3 +99,8 @@ Error responses return standard JSON envelopes with machine-readable codes:
 - **Code:** Licensed under the [MIT License](LICENSE).
 - **Dataset:** Gazetted statutory notifications, public domain under Indian Copyright Act 1957 s.52(1)(q) (parsed from [QuantumByteStudios/gst-hsn-sac-codes](https://github.com/QuantumByteStudios/gst-hsn-sac-codes); CBIC HSN/SAC classification). Keep source attribution with downstream use.
 
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://gst-hsn-sac-api.vercel.app/about).
+<!-- identity:end -->

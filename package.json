@@ -1,5 +1,6 @@
 {
   "name": "gst-hsn-sac-api",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "version": "1.0.0",
   "private": true,
   "description": "Free, keyless REST API for exploring a community-maintained Indian HSN/SAC classification dataset without tax rates.",
