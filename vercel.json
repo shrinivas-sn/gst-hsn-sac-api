@@ -16,6 +16,7 @@
     { "source": "/docs", "destination": "/docs/index.html" },
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/:id", "destination": "/guides/:id/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
     { "source": "/status", "destination": "/status/index.html" },
     { "source": "/playground", "destination": "/index.html" }
   ]

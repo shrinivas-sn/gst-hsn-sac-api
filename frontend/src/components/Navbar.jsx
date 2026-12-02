@@ -7,15 +7,13 @@ export default function Navbar({ isOnline }) {
     { name: 'Chapters', to: '/chapters' },
     { name: 'Documentation', to: '/docs' },
     { name: 'Guides', to: '/guides' },
+    { name: 'About', to: '/about' },
     { name: 'Health', to: '/status' },
   ];
 
   return (
     <header className="sticky-nav">
-      <div style={{
-        maxWidth: 1120, margin: '0 auto', padding: '14px 20px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      }}>
+      <div className="nav-inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <NavLink to="/" style={{ textDecoration: 'none', color: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <img src="/images/favicon.svg" alt="GST HSN API Logo" style={{ width: 22, height: 22, display: 'inline-block' }} />
@@ -39,13 +37,13 @@ export default function Navbar({ isOnline }) {
             {isOnline ? 'Online' : 'Offline'}
           </span>
         </div>
-        <nav style={{ display: 'flex', gap: 8 }}>
+        <nav className="nav-links" aria-label="Main navigation">
           {navLinks.map((item) => (
             <NavLink
               key={item.name}
               to={item.to}
               end={item.to === '/'}
-              className="btn"
+              className="btn nav-btn"
               style={({ isActive }) => ({
                 textDecoration: 'none',
                 display: 'inline-flex',
