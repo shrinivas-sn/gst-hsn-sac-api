@@ -29,7 +29,7 @@ export default function GuidesPage() {
         </div>
       </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 20, alignItems: 'start' }}>
+      <div className="guides-grid">
         {/* Sidebar Guide List */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <input
@@ -74,7 +74,7 @@ export default function GuidesPage() {
 
         {/* Selected Guide Reader */}
         {selectedGuide && (
-          <article className="card landing-reveal" style={{ padding: '28px 32px' }}>
+          <article className="card landing-reveal" style={{ padding: '28px 32px', minWidth: 0 }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
               <span className="badge">{selectedGuide.category}</span>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>• {selectedGuide.readTime}</span>

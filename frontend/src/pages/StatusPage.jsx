@@ -27,7 +27,7 @@ export default function StatusPage() {
         </h2>
         <pre className="mono" style={{
           background: '#f8fafc', color: 'var(--text-main)', padding: 14, borderRadius: 6,
-          fontSize: 12, border: '1px solid var(--border)',
+          fontSize: 12, border: '1px solid var(--border)', overflowX: 'auto',
         }}>
           {JSON.stringify(healthData, null, 2)}
         </pre>
