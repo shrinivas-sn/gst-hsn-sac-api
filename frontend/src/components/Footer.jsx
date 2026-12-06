@@ -19,15 +19,10 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer navigation" className="footer-nav">
-          <Link to="/" className="footer-link">Playground</Link>
-          <Link to="/chapters" className="footer-link">Chapters</Link>
-          <Link to="/docs" className="footer-link">Documentation</Link>
-          <Link to="/guides" className="footer-link">Guides</Link>
-          <Link to="/about" className="footer-link">About &amp; Contact</Link>
-          <Link to="/status" className="footer-link">Status</Link>
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
-          <a href="/llms.txt" className="footer-link">llms.txt</a>
-          <a href="/openapi.json" className="footer-link">OpenAPI</a>
+          <Link to="/about" className="footer-link">About &amp; contact</Link>
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="footer-link">
+            Source on GitHub
+          </a>
         </nav>
       </div>
     </footer>
