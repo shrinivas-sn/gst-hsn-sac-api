@@ -39,8 +39,8 @@ try {
     {
       route: '/',
       file: path.join(distDir, 'index.html'),
-      title: 'India GST HSN & SAC API — Free Keyless REST API',
-      description: 'Free, keyless search across 16,825 HSN goods records and 568 SAC service records in a community-maintained classification dataset. Tax rates are not supplied.'
+      title: 'HSN Code API — Free GST HSN and SAC Lookup, No Key',
+      description: 'Free HSN code API: search 16,825 HSN goods codes and 568 SAC service codes by code or name. No API key. Classification only, no GST rates.'
     },
     {
       route: '/chapters',

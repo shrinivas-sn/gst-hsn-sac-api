@@ -51,7 +51,7 @@ export default function PlaygroundPage() {
         <div>
           <div className="badge" style={{ marginBottom: 8, fontSize: 10 }}>Jev Certified • Light Registry</div>
           <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 6 }}>
-            GST Classification Explorer
+            Free HSN and SAC Code API
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
             Search the community HSN/SAC classification dataset. Tax rates are not supplied.
