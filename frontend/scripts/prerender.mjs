@@ -55,6 +55,12 @@ try {
       description: 'Developer reference for HSN/SAC classification search, exact lookup, and chapter browsing.'
     },
     {
+      route: '/hsn-code-finder',
+      file: path.join(distDir, 'hsn-code-finder', 'index.html'),
+      title: 'HSN Code Finder — Search HSN and SAC by Product Name',
+      description: 'Find the HSN or SAC code for any product or service by name. Free, no sign-up. Classification only: GST rates are not included.'
+    },
+    {
       route: '/guides',
       file: path.join(distDir, 'guides', 'index.html'),
       title: 'Classification Guides — India GST HSN & SAC API',
@@ -97,6 +103,7 @@ try {
   const breadcrumbLabels = {
     '/chapters': 'Tariff Chapters',
     '/docs': 'API Documentation',
+    '/hsn-code-finder': 'HSN Code Finder',
     '/guides': 'Guides',
     '/status': 'Status',
     '/about': 'About',

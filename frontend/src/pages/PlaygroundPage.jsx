@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function PlaygroundPage() {
   const [queryType, setQueryType] = useState('hsn');
@@ -55,6 +56,9 @@ export default function PlaygroundPage() {
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
             Search the community HSN/SAC classification dataset. Tax rates are not supplied.
+          </p>
+          <p style={{ fontSize: 13, marginTop: 6 }}>
+            <Link to="/hsn-code-finder">HSN code finder: search HSN and SAC codes by name</Link>
           </p>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>

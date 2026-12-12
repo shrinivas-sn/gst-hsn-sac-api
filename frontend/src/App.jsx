@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import PlaygroundPage from './pages/PlaygroundPage';
 import ChaptersPage from './pages/ChaptersPage';
 import DocsPage from './pages/DocsPage';
+import HsnFinderPage from './pages/HsnFinderPage';
 import GuidesPage from './pages/GuidesPage';
 import StatusPage from './pages/StatusPage';
 import AboutPage from './pages/AboutPage';
@@ -33,6 +34,7 @@ export function AppContent() {
           <Route path="/playground" element={<Navigate to="/" replace />} />
           <Route path="/chapters" element={<ChaptersPage />} />
           <Route path="/docs" element={<DocsPage />} />
+          <Route path="/hsn-code-finder" element={<HsnFinderPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuidesPage />} />
           <Route path="/status" element={<StatusPage />} />

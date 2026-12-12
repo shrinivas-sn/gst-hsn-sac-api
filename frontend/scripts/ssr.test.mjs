@@ -35,3 +35,16 @@ test('renders /about page with creator identity, scope bounds, contact selector 
     await vite.close();
   }
 });
+
+test('renders /hsn-code-finder page with H1', async () => {
+  const vite = await createServer({ root: projectDir, server: { middlewareMode: true }, appType: 'custom' });
+  try {
+    const { AppContent } = await vite.ssrLoadModule('/src/App.jsx');
+    const html = renderToString(
+      React.createElement(MemoryRouter, { initialEntries: ['/hsn-code-finder'] }, React.createElement(AppContent))
+    );
+    assert.ok(html.includes('HSN code finder: search HSN and SAC codes by name'));
+  } finally {
+    await vite.close();
+  }
+});
