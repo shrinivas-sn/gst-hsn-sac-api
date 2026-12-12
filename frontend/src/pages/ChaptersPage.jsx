@@ -33,7 +33,7 @@ export default function ChaptersPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
         <h1 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>
-          Tariff Chapters (1–98)
+          HSN code list by chapter
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
           Browse the chapter records in this community-maintained dataset.

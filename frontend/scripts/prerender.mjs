@@ -45,7 +45,7 @@ try {
     {
       route: '/chapters',
       file: path.join(distDir, 'chapters', 'index.html'),
-      title: 'GST Tariff Chapters Directory — India GST HSN & SAC API',
+      title: 'HSN Code List by Chapter (01–98) — Free',
       description: 'Browse 98 HSN chapter records and paginated goods classifications from a community-maintained dataset.'
     },
     {
@@ -101,7 +101,7 @@ try {
   }));
 
   const breadcrumbLabels = {
-    '/chapters': 'Tariff Chapters',
+    '/chapters': 'HSN Code List',
     '/docs': 'API Documentation',
     '/hsn-code-finder': 'HSN Code Finder',
     '/guides': 'Guides',
