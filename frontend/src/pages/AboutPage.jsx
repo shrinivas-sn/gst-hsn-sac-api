@@ -3,7 +3,7 @@ import about from '../content/about.json';
 import identity from '../content/identity.json';
 
 export default function AboutPage() {
-  const { person, contact, project } = identity;
+  const { person, contact, project, portfolio = [] } = identity;
   const [selectedId, setSelectedId] = useState(contact.categories[0]?.id || 'bug');
   const selected = contact.categories.find((c) => c.id === selectedId) || contact.categories[0];
 
@@ -147,6 +147,20 @@ export default function AboutPage() {
               </p>
             </div>
           </section>
+
+          {portfolio.length > 0 ? (
+            <section id="more-apis" aria-labelledby="more-apis-title">
+              <h2 id="more-apis-title" className="about-h2">{`More free India data APIs by ${person.name}`}</h2>
+              <ul className="about-list">
+                {portfolio.map((p) => (
+                  <li key={p.portal}>
+                    <a href={p.portal} className="about-link">{p.name}</a>
+                    {` — ${p.oneLiner}`}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <p style={{ borderTop: '1px solid var(--border)', paddingTop: 14, fontSize: 12, color: 'var(--text-muted)' }}>
             {`Last updated: ${about.updated}`}
