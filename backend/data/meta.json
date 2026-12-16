@@ -5,6 +5,8 @@
   "source_date": "2026-06-06",
   "source_license": "MIT",
   "verified_at": "2026-09-29",
+  "upstream_status": "gone",
+  "upstream_checked_at": "2026-12-16",
   "row_counts": {
     "hsn": 16825,
     "sac": 568,

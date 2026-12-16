@@ -216,3 +216,23 @@ test("GET /v1/nonexistent returns 404", async () => {
   assert.equal(json.success, false);
   assert.equal(json.error.code, "NOT_FOUND");
 });
+
+test("upstream 404 is reported as gone (exit 3)", async () => {
+  const { runSnapshotCheck } = require("../scripts/check-snapshot");
+  const { result, exitCode } = await runSnapshotCheck({
+    upstream: true,
+    fetchImpl: async () => ({ ok: false, status: 404 }),
+  });
+  assert.equal(exitCode, 3);
+  assert.equal(result.upstream.status, "gone");
+});
+
+test("upstream 500 stays an error (exit 1)", async () => {
+  const { runSnapshotCheck } = require("../scripts/check-snapshot");
+  const { result, exitCode } = await runSnapshotCheck({
+    upstream: true,
+    fetchImpl: async () => ({ ok: false, status: 500 }),
+  });
+  assert.equal(exitCode, 1);
+  assert.ok(result.errors.some((e) => e.includes("500")));
+});

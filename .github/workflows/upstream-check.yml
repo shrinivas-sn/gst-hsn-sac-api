@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
 
-      # Exit 0 = in sync, 2 = upstream published a newer data commit, 1 = broken snapshot or API error.
+      # Exit 0 = in sync, 2 = upstream published a newer data commit, 3 = upstream repository no longer exists, 1 = broken snapshot or API error.
       - name: Compare snapshot with upstream
         id: check
         run: |
@@ -31,7 +31,7 @@ jobs:
           node backend/scripts/check-snapshot.js --upstream | tee check.json
           code=${PIPESTATUS[0]}
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          [ "$code" = "0" ] || [ "$code" = "2" ]
+          [ "$code" = "0" ] || [ "$code" = "2" ] || [ "$code" = "3" ]
 
       - name: Open a drift issue
         if: steps.check.outputs.code == '2'
@@ -44,3 +44,14 @@ jobs:
           gh issue create --label upstream-drift \
             --title "Upstream HSN/SAC dataset moved to ${latest:0:10}" \
             --body "The pinned snapshot ($(jq -r '.source_commit' check.json | cut -c1-10), $(jq -r '.source_date' check.json)) is behind upstream ($latest, $(jq -r '.upstream.latest_date' check.json)). Refresh backend/data, rebuild chapters.json, update backend/data/meta.json, then run npm test."
+
+      - name: Open an upstream-gone issue
+        if: steps.check.outputs.code == '3'
+        run: |
+          if [ -n "$(gh issue list --label upstream-gone --state open --json number --jq '.[0].number')" ]; then
+            echo "An upstream-gone issue is already open."; exit 0
+          fi
+          gh label create upstream-gone --description "Upstream dataset repository no longer exists" --force
+          gh issue create --label upstream-gone \
+            --title "Upstream HSN/SAC dataset repository no longer exists" \
+            --body "The pinned snapshot ($(jq -r '.source_commit' check.json | cut -c1-10), $(jq -r '.source_date' check.json)) could not be checked because the upstream repository returned HTTP 404. The served data is unchanged and MIT-licensed; selecting a new upstream source requires a manual decision."
