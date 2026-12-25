@@ -86,6 +86,19 @@ function createApp(options = {}) {
     res.set("Cache-Control", "no-store").status(200).json({ success: true, data, meta: { timestamp: new Date().toISOString() } });
   });
 
+  // Vercel's CDN keeps successful lookups for a day; a deploy starts a fresh cache.
+  // Errors get no header, so they are never cached.
+  app.use(["/v1/hsn", "/v1/sac"], (req, res, next) => {
+    const json = res.json.bind(res);
+    res.json = (body) => {
+      if (res.statusCode === 200) {
+        res.set("Cache-Control", "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800");
+      }
+      return json(body);
+    };
+    next();
+  });
+
   // Mount API routers
   app.use("/v1/hsn", createHsnRouter(gstService));
   app.use("/v1/sac", createSacRouter(gstService));
