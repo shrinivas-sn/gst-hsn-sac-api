@@ -92,7 +92,7 @@ function createApp(options = {}) {
     const json = res.json.bind(res);
     res.json = (body) => {
       if (res.statusCode === 200) {
-        res.set("Cache-Control", "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800");
+        res.set("Cache-Control", "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800");
       }
       return json(body);
     };
