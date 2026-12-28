@@ -1,3 +1,4 @@
+import RelatedApis from './components/RelatedApis';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -43,6 +44,7 @@ export function AppContent() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <RelatedApis />
       <Footer />
     </div>
   );
