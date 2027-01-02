@@ -359,3 +359,5 @@ tr:hover td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.related-apis { box-sizing: border-box; width: 100%; max-width: 1152px; margin-inline: auto; padding: 1rem 1rem 1.5rem; }
