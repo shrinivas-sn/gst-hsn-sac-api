@@ -50,7 +50,6 @@ export default function PlaygroundPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <section className="card landing-reveal" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <div className="badge" style={{ marginBottom: 8, fontSize: 10 }}>Jev Certified • Light Registry</div>
           <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 6 }}>
             Free HSN and SAC Code API
           </h1>

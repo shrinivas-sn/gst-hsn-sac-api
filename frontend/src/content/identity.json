@@ -61,7 +61,7 @@
     "repo": "https://github.com/shrinivas-sn/gst-hsn-sac-api",
     "portal": "https://gst-hsn-sac-api.vercel.app",
     "sourceName": "CBIC HSN/SAC classification, parsed by QuantumByteStudios/gst-hsn-sac-codes",
-    "sourceUrl": "https://github.com/QuantumByteStudios/gst-hsn-sac-codes",
+    "sourceUrl": "",
     "sourceLicense": "Gazetted statutory notifications, public domain under Indian Copyright Act 1957 s.52(1)(q)",
     "notProvided": [
       "tax rates"

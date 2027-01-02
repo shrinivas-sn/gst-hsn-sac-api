@@ -21,9 +21,6 @@ export default function Navbar({ isOnline }) {
               gst-hsn-sac
             </span>
           </NavLink>
-          <span className="badge" style={{ fontSize: 10 }}>
-            fintech-minimal
-          </span>
           <span className="badge" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11,
             background: isOnline ? '#ecfdf5' : '#fef2f2',
